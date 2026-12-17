@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
-import type { ModelMeta } from '../types';
+import type { ConeWrap, ModelMeta } from '../types';
 import { defaultPlacement, uprightRotation } from './wrap';
 
 const meta = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../../../models/cup_350.json'), 'utf8')) as ModelMeta;
 const cup = meta.surfaces.find((s) => s.id === 'cup')!;
-const w = cup.wrap!;
+const w = cup.wrap as ConeWrap;
 
 describe('коническая развёртка стакана', () => {
   it('угол сектора = (2π + нахлёст) · k: стакан замыкается с нахлёстом шва 6 мм', () => {
