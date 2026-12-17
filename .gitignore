@@ -1,0 +1,29 @@
+# зависимости и сборки
+node_modules/
+dist/
+website/public/assets/
+.vite/
+# Blender служебные файлы
+*.blend1
+*.blend2
+__pycache__/
+# временные файлы и отчёты
+tmp/
+test-results/
+playwright-report/
+*.log
+# секреты
+.env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json
+# исходные файлы референсов пользователя с длинными именами (копии лежат в references/user)
+/*.jpg
+/Снимок*.png
+# полноразмерные PNG-рендеры остаются локально (в репозитории — WebP в renders/web)
+renders/*/*.png
+# изображения-референсы пользователя не публикуются
+references/user/
+website/tsconfig.tsbuildinfo
+website/e2e/.auth/
