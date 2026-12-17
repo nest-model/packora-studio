@@ -63,6 +63,8 @@ function surfaceOf(p: Project, sid: string) {
   return p.surfaces[sid];
 }
 
+const isNarrow = () => typeof window !== 'undefined' && window.matchMedia('(max-width: 820px)').matches;
+
 export const useEditor = create<EditorState>((set, get) => ({
   project: null,
   meta: null,
@@ -70,8 +72,9 @@ export const useEditor = create<EditorState>((set, get) => ({
   selection: [],
   mode: '3d',
   leftTab: 'text',
-  leftOpen: true,
-  rightOpen: true,
+  // на телефоне панели — выдвижные листы, при открытии они закрыты, чтобы модель была видна
+  leftOpen: !isNarrow(),
+  rightOpen: !isNarrow(),
   past: [],
   future: [],
   transient: false,
@@ -175,6 +178,8 @@ export const useEditor = create<EditorState>((set, get) => ({
       surfaceOf(p, sid).elements.push(el);
     });
     if (select) set({ selection: [el.id] });
+    // на телефоне после добавления показываем модель, а не лист библиотеки
+    if (isNarrow()) set({ leftOpen: false });
   },
 
   updateElement(id, patch, opts) {

@@ -153,3 +153,11 @@
   .reopen.left { display: none; }
 }
 .vp-loading { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+
+@media (max-width: 520px) {
+  .topbar .project-name,
+  .topbar .save-state,
+  .topbar .tb-sep { display: none; }
+  .topbar .seg button { padding: 0 8px; }
+  .topbar .btn { padding: 0 9px; }
+}
